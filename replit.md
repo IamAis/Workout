@@ -129,6 +129,7 @@ All data validation uses Zod schemas defined in `shared/schema.ts` with automati
 - PDF section titles now use customizable colors: "DESCRIZIONE", "PROGRESSIONE SETTIMANALE", "CONSIGLI DIETISTICI", "SCHEDA DI ALLENAMENTO"
 - Day names in weekly progression also use the custom text color
 - Removed large watermark, kept only small footer text controllable via settings
+- Changed watermark text from "FitTracker Pro" to "EasyWorkout Planner"
 
 **UI Improvements** (August 7, 2025)
 - Increased navbar height for better usability (added py-3 class)
@@ -157,6 +158,9 @@ All data validation uses Zod schemas defined in `shared/schema.ts` with automati
 - Added optional Level field with options: Neofita, Principiante, Intermedio, Avanzato
 - Updated workout schema to accommodate new level field and optional coach field
 - Enhanced form layout to accommodate 3-column grid (Type, Level, Duration)
+- Fixed SelectItem bug with empty value prop
+- Removed circular + button from workout builder header
+- Changed all references from "FitTracker Pro" to "EasyWorkout Planner"
 
 ## User Preferences
 

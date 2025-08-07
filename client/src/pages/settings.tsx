@@ -461,7 +461,7 @@ export default function Settings() {
                             <div className="space-y-0.5">
                               <FormLabel className="flex items-center gap-2">
                                 {field.value ? <Eye size={14} className="text-blue-500" /> : <EyeOff size={14} className="text-gray-400" />}
-                                Scritta "Generato con FitTracker Pro"
+                                Scritta "Generato con EasyWorkout Planner"
                               </FormLabel>
                               <p className="text-xs text-gray-500 dark:text-gray-400">
                                 Mostra/nascondi la piccola scritta in basso nei PDF

@@ -225,10 +225,6 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
             {existingWorkout ? 'Modifica Scheda' : 'Crea Nuova Scheda'}
           </h2>
-          <Button className="bg-gradient-primary hover:opacity-90 transition-opacity">
-            <Plus className="mr-2" size={16} />
-            Nuova Scheda
-          </Button>
         </div>
 
         <Form {...form}>
@@ -339,7 +335,7 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value="">Nessun livello</SelectItem>
+                        <SelectItem value="none">Nessun livello</SelectItem>
                         {levels.map((level) => (
                           <SelectItem key={level} value={level}>
                             {level}

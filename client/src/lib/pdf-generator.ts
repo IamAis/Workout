@@ -128,7 +128,7 @@ export class PDFGenerator {
     this.doc.text('CLIENTE:', midPoint, yPosition);
     
     this.doc.setFont('helvetica', 'normal');
-    this.doc.text(workout.coachName, this.margin + 25, yPosition);
+    this.doc.text(workout.coachName || '', this.margin + 25, yPosition);
     this.doc.text(workout.clientName, midPoint + 30, yPosition);
     yPosition += 10;
 
@@ -352,7 +352,7 @@ export class PDFGenerator {
       this.doc.setFont('helvetica', 'italic');
       this.doc.setFontSize(8);
       this.doc.setTextColor(150, 150, 150);
-      this.doc.text('Generato con FitTracker Pro', this.margin, footerY + 10);
+      this.doc.text('Generato con EasyWorkout Planner', this.margin, footerY + 10);
     }
     this.doc.setFont('helvetica', 'italic');
     this.doc.setFontSize(8);
