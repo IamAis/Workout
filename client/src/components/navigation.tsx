@@ -37,7 +37,7 @@ export function Navigation() {
   };
 
   return (
-    <header className="sticky top-0 z-50 glass-effect">
+    <header className="sticky top-0 z-50 bg-white dark:bg-gray-900 md:glass-effect">
       <div className="max-w-7xl mx-auto px-8 sm:px-10 lg:px-12">
         <div className="flex justify-between items-center py-8">
           <Link href="/">

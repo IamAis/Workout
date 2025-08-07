@@ -161,6 +161,9 @@ All data validation uses Zod schemas defined in `shared/schema.ts` with automati
 - Fixed SelectItem bug with empty value prop
 - Removed circular + button from workout builder header
 - Changed all references from "FitTracker Pro" to "EasyWorkout Planner"
+- Removed floating action button (circular + button) from home page
+- Hidden statistics cards on mobile (Schede Attive, Clienti Totali, PDF Esportati)
+- Removed glass effects from navbar on mobile for solid background
 
 ## User Preferences
 

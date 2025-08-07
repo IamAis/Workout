@@ -265,17 +265,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Floating Action Button */}
-      <div className="fixed bottom-20 right-6 z-40 md:bottom-6 md:right-6">
-        <Link href="/workouts">
-          <Button 
-            size="lg"
-            className="w-14 h-14 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full shadow-2xl hover:scale-110 hover:shadow-3xl transition-all duration-300 p-0"
-          >
-            <Plus size={24} />
-          </Button>
-        </Link>
-      </div>
+
 
       {/* Hidden file input for import */}
       <input
