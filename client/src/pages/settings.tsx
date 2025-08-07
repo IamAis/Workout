@@ -367,7 +367,7 @@ export default function Settings() {
                         </FormLabel>
                         <FormControl>
                           <Input 
-                            placeholder="Downloads/FitTracker (default: Downloads)" 
+                            placeholder="(default: Downloads)" 
                             {...field} 
                           />
                         </FormControl>

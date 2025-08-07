@@ -239,7 +239,7 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
                     <FormLabel className="text-lg font-semibold">Nome Scheda</FormLabel>
                     <FormControl>
                       <Input 
-                        placeholder="es. Scheda Massa Avanzata - Gennaio 2025" 
+                        placeholder="es. Scheda Planche" 
                         {...field}
                         className="glass-effect bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm text-lg"
                       />

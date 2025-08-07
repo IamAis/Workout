@@ -124,11 +124,11 @@ export class PDFGenerator {
     const midPoint = this.pageWidth / 2;
     
     this.doc.setFont('helvetica', 'bold');
-    this.doc.text('COACH:', this.margin, yPosition);
+    this.doc.text('LIVELLO:', this.margin, yPosition);
     this.doc.text('CLIENTE:', midPoint, yPosition);
     
     this.doc.setFont('helvetica', 'normal');
-    this.doc.text(workout.coachName || '', this.margin + 25, yPosition);
+    this.doc.text(workout.level || '', this.margin + 25, yPosition);
     this.doc.text(workout.clientName, midPoint + 30, yPosition);
     yPosition += 10;
 

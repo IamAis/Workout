@@ -22,7 +22,7 @@ export default function Workouts() {
   const filteredWorkouts = workouts.filter(workout => {
     const matchesSearch = 
       workout.clientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      workout.coachName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (workout.level?.toLowerCase().includes(searchTerm.toLowerCase()) ?? false) || //DA DEBUGGARE
       workout.workoutType.toLowerCase().includes(searchTerm.toLowerCase());
     
     const matchesType = filterType === 'all' || workout.workoutType === filterType;
