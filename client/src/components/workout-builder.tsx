@@ -394,7 +394,7 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
             {/* Weekly Progression */}
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                <h3 className="hidden md:block text-lg font-semibold text-gray-900 dark:text-white">
                   Progressione Settimanale
                 </h3>
                 <Button 
