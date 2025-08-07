@@ -496,7 +496,7 @@ app.use((req, res, next) => {
   } else {
     serveStatic(app);
   }
-  const port = parseInt(process.env.PORT || "5000", 10);
+  const port = parseInt(process.env.PORT || "80", 10);
   server.listen({
     port,
     host: "0.0.0.0"
