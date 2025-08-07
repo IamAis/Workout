@@ -1,2 +1,3 @@
 # WorkutMaker
 # EasyWorkoutPlanner
+# EasyWorkoutPlanner
