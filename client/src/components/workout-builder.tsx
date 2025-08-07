@@ -12,12 +12,11 @@ import { useCreateWorkout, useUpdateWorkout } from '@/hooks/use-workouts';
 import { useCoachProfile, useClients } from '@/hooks/use-clients';
 import { useToast } from '@/hooks/use-toast';
 import { pdfGenerator } from '@/lib/pdf-generator';
-import { workoutTypes, insertWorkoutSchema, type InsertWorkout, type Week, type Exercise, type Day, type Workout } from '@shared/schema';
+import { workoutTypes, levels, insertWorkoutSchema, type InsertWorkout, type Week, type Exercise, type Day, type Workout } from '@shared/schema';
 import { z } from 'zod';
 
 const formSchema = insertWorkoutSchema.extend({
   name: z.string().min(1, "Nome scheda richiesto"),
-  coachName: z.string().min(1, "Nome coach richiesto"),
   clientName: z.string().min(1, "Nome cliente richiesto"),
   duration: z.number().min(1, "Durata richiesta")
 });
@@ -40,10 +39,11 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: existingWorkout?.name || '',
-      coachName: existingWorkout?.coachName || coachProfile?.name || '',
+      coachName: coachProfile?.name || '', // Coach preso dalle impostazioni
       clientName: existingWorkout?.clientName || '',
       clientId: existingWorkout?.clientId || '',
       workoutType: existingWorkout?.workoutType || '',
+      level: existingWorkout?.level || undefined, // Nuovo campo livello
       duration: existingWorkout?.duration || 8,
       description: existingWorkout?.description || '',
       dietaryAdvice: existingWorkout?.dietaryAdvice || '',
@@ -73,10 +73,11 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
       setSelectedClientId(existingWorkout.clientId || null);
       form.reset({
         name: existingWorkout.name || '',
-        coachName: existingWorkout.coachName,
+        coachName: coachProfile?.name || '', // Coach dalle impostazioni
         clientName: existingWorkout.clientName,
         clientId: existingWorkout.clientId || '',
         workoutType: existingWorkout.workoutType,
+        level: existingWorkout.level || undefined, // Nuovo campo livello
         duration: existingWorkout.duration,
         description: existingWorkout.description || '',
         dietaryAdvice: existingWorkout.dietaryAdvice || '',
@@ -120,6 +121,7 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
           id: existingWorkout.id,
           updates: {
             ...data,
+            coachName: coachProfile?.name || data.coachName, // Usa il coach dalle impostazioni
             weeks,
             updatedAt: new Date()
           }
@@ -133,6 +135,7 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
         // Create new workout
         const workoutData: InsertWorkout = {
           ...data,
+          coachName: coachProfile?.name || data.coachName, // Usa il coach dalle impostazioni
           weeks
         };
         
@@ -251,26 +254,8 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
               />
             </div>
 
-            {/* Coach and Client Info */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="coachName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Nome Coach</FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="Mario Rossi" 
-                        {...field}
-                        className="glass-effect bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              
+            {/* Client Info */}
+            <div className="mb-6">
               <FormField
                 control={form.control}
                 name="clientName"
@@ -314,8 +299,8 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
               />
             </div>
 
-            {/* Workout Type and Duration */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Workout Type, Level and Duration */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField
                 control={form.control}
                 name="workoutType"
@@ -332,6 +317,32 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
                         {workoutTypes.map((type) => (
                           <SelectItem key={type} value={type}>
                             {type}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              
+              <FormField
+                control={form.control}
+                name="level"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Livello (Opzionale)</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="glass-effect bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm">
+                          <SelectValue placeholder="Seleziona livello" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="">Nessun livello</SelectItem>
+                        {levels.map((level) => (
+                          <SelectItem key={level} value={level}>
+                            {level}
                           </SelectItem>
                         ))}
                       </SelectContent>

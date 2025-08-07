@@ -33,10 +33,11 @@ export const weekSchema = z.object({
 export const workoutSchema = z.object({
   id: z.string(),
   name: z.string().min(1, "Nome scheda richiesto"), // Nome identificativo della scheda
-  coachName: z.string().min(1, "Nome coach richiesto"),
+  coachName: z.string().optional(), // Coach preso dalle impostazioni, non più richiesto
   clientName: z.string().min(1, "Nome cliente richiesto"),
   clientId: z.string().optional(), // ID del cliente selezionato dalla lista
   workoutType: z.string().min(1, "Tipo scheda richiesto"),
+  level: z.enum(["Neofita", "Principiante", "Intermedio", "Avanzato"]).optional(), // Nuovo campo livello
   duration: z.number().min(1, "Durata richiesta"),
   description: z.string().optional(),
   dietaryAdvice: z.string().optional(),
@@ -106,6 +107,16 @@ export const workoutTypes = [
 ] as const;
 
 export type WorkoutType = typeof workoutTypes[number];
+
+// Levels types
+export const levels = [
+  "Neofita",
+  "Principiante", 
+  "Intermedio",
+  "Avanzato"
+] as const;
+
+export type Level = typeof levels[number];
 
 // PDF Settings schema per le impostazioni di esportazione
 export const pdfSettingsSchema = z.object({

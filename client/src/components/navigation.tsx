@@ -43,14 +43,7 @@ export function Navigation() {
           <Link href="/">
             <div className="flex items-center space-x-5 cursor-pointer hover:opacity-80 transition-opacity">
               <img src={Logo} alt="Logo" className="w-20 h-20 lg:w-28 lg:h-28 object-contain" />
-              <div>
-                <h1 className="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
-                  EasyWorkout
-                </h1>
-                <p className="text-base text-gray-500 dark:text-gray-400">
-                  Schede di Allenamento
-                </p>
-              </div>
+              {/* Titoli rimossi come richiesto */}
             </div>
           </Link>
           

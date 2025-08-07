@@ -151,6 +151,13 @@ All data validation uses Zod schemas defined in `shared/schema.ts` with automati
 - Improved navbar height for better mobile usability
 - All pages now fully responsive for desktop browser windows
 
+**UI Improvements & Schema Updates** (August 7, 2025)
+- Removed "EasyWorkout" and "Schede Allenamento" titles from NavBar as requested
+- Removed mandatory Coach field from workout forms (now taken from Settings)
+- Added optional Level field with options: Neofita, Principiante, Intermedio, Avanzato
+- Updated workout schema to accommodate new level field and optional coach field
+- Enhanced form layout to accommodate 3-column grid (Type, Level, Duration)
+
 ## User Preferences
 
 - Language: Italian (UI text in Italian)
